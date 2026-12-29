@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.greentortoise.luckydraw2.Repository.CharacterMapper">
+    <select id="findAI" resultType="com.greentortoise.luckydraw2.Entity.Characters">
+    SELECT * FROM ldcharactertable WHERE charactername = #{charactername}
+    </select>
+    <select id="findHarness" resultType="com.greentortoise.luckydraw2.Entity.Harness">
+    SELECT * FROM characterequipment WHERE id = #{harness_id}
+    </select>
+    <select id="findHarnessByName" resultType="com.greentortoise.luckydraw2.Entity.Harness">
+    SELECT * FROM characterequipment WHERE harnessname = #{harnessname}
+    </select>
+</mapper>

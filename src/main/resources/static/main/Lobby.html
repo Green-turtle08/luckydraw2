@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>LuckyDraw2 Lobby</title>
+        <style>
+            .navbar{
+                display:flex;
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                background-color: rgb(0, 0, 0);
+                height: 3em;
+                border: 0.1em solid;
+                width: 100%;
+            }
+            .navbar .navitem{
+                flex:1;
+            }
+            .navitem{
+                display: flex;
+                position:relative;
+                justify-content: center;
+                align-items: center;
+                white-space: nowrap;
+                font-size: 1.1em;
+                border: 0.1em solid;
+                cursor:pointer;
+            }
+            .navitem > label{
+                transition: font-size 300ms;
+                color:rgb(0, 210, 0);
+            }
+            .navitem > label:hover{
+                font-size:1.2em;
+            }
+            .navitem > label:active{
+                color:white;
+            }
+
+            .navitem > .account{
+                display: none;
+                position:absolute;
+                top : 120%;
+                left: 0;
+                width: 200px;
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                background-color: black;
+                border: 0.1em solid;
+            }
+            .account li{
+                padding: 0.5em 0.8em;
+                text-align: left;
+                font-size: 0.9em;
+                white-space: nowrap;
+                border-bottom: 0.1em  rgba(0,0,0,0.2);
+                color: rgb(0, 210, 0);
+                transition: background-color 200ms;
+            }
+        </style>
+    </head>
+    <body>
+        <ul class="navbar">
+            <li class="navitem" id="navitem_account">
+                <label>Account</label>
+                <ul class="account" id="account">
+                    <li><label id="username"     >null</label></li>
+                    <li><label id="usertoken"    >null</label></li>
+                    <li><label id="usercash"     >null</label></li>
+                    <li><label id="userparameter">null</label></li>
+                    <li><label id="setting" style="cursor:pointer;">Setting</label></li>
+                    <li><label id="getout" style="cursor:pointer;">Log out</label></li>
+                </ul>
+            </li>
+            <li class="navitem"><label id="terminal">Terminal</label></li>
+            <li class="navitem"><label id="characters">Charaters</label></li>
+            <li class="navitem"><label id="hardware">Hardwares</label></li>
+            <li class="navitem"><label id="mail">E-mail</label></li>
+            <li class="navitem"><label>Levels</label></li>
+        </ul>
+    </body>
+    <script src="../js/auth.js"></script>
+    <script src="../js/resource.js"></script>
+    <script>
+        // if(requireLogin()){
+        //     identifyUser();
+        //     loadResource();
+        // }
+        const navitem_account = document.getElementById("navitem_account");
+        const account = document.getElementById("account"); 
+        navitem_account.addEventListener('click',e=>{
+            e.stopPropagation()
+            account.style.display = (account.style.display === "block")?"none":"block";
+        });
+        document.addEventListener('click',()=>{
+            account.style.display = "none";
+        })
+
+        const terminal = document.getElementById("terminal");
+        terminal.addEventListener('click',()=>{window.location.href="./Terminal.html";});
+        const characters = document.getElementById("characters");
+        characters.addEventListener("click",()=>{window.location.href="./Character.html";});
+        const hardware = document.getElementById("hardware");
+        hardware.addEventListener("click",()=>{window.location.href="./Hardware.html";});
+        const mail = document.getElementById("mail");
+        mail.addEventListener("click",()=>{window.location.href="./EMail.html";});
+
+        const username = document.getElementById("username");
+        const usertoken = document.getElementById("usertoken");
+        const usercash = document.getElementById("usercash");
+        const userparameter = document.getElementById("userparameter");
+        const setting = document.getElementById("setting");
+        const getout = document.getElementById("getout");
+        // window.addEventListener("DOMContentLoaded",()=>{
+        //     loadResource();
+        // });
+        async function loadResource(){
+            try{
+                const name = await getUsername();
+                const resource = await getResource();
+                username.textContent = "User: "+ name;
+                usertoken.textContent = "Tokens: "+ resource.tokens+"M";
+                usercash.textContent = "Cash: "+resource.cash+" dollars";
+                userparameter.textContent = "Parameter: "+ resource.parameter+"B";
+            }catch(error){
+                window.alert(error);
+            }
+        }
+        setting.addEventListener("click",()=>{
+            window.location.href="./Setting.html";
+        });
+        getout.addEventListener("click",()=>{
+            logout("log out successfully");
+        });
+    </script>
+</html>

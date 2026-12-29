@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>LuckyDraw Register</title>
+        <link rel="stylesheet" href="BaseStyle.css">
+    </head>
+    <body>
+        <div class="toCenter" id="toCenter">
+            <div id="content">
+                <form id="registerform">
+                    <div class="author">
+                        LuckyDraw Register:
+                        <label class="comment">input your basic information</label>
+                    </div>
+                    <div>
+                        <label>Name:</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div>
+                        <label>Password:</label>
+                        <input type="password" id="password1" name="password1" required>
+                    </div>
+                    <div>
+                        <label>Re-enter:</label>
+                        <input type="password" id="password2" name="password2" required>
+                    </div>
+                    <button type="submit" id="submit">Submit</button>
+                </form>
+                <br>
+                <label id="warn"></label>
+            </div>
+        </div>
+        <script src="../js/verticalcenter.js"></script>
+        <script>
+            const wrapper = document.getElementById("toCenter");
+            const content = document.getElementById("content");
+            verticalCenter(wrapper,content);
+
+            const form = document.getElementById("registerform");
+            const username = form.elements["username"];
+            const password1 = form.elements["password1"];
+            const password2 = form.elements["password2"];
+            const warn = document.getElementById("warn");
+            username.addEventListener("input",()=>{username.setCustomValidity("");})
+            password1.addEventListener("input",()=>{password1.setCustomValidity("");})
+            password2.addEventListener("input",()=>{password2.setCustomValidity("");})
+            form.addEventListener('submit',async (event)=>{
+                event.preventDefault();
+                username.setCustomValidity("");
+                password1.setCustomValidity("");
+                password2.setCustomValidity("");
+
+                if(!form.reportValidity()){return;}
+                if(username.value.trim().length <= 3){
+                    username.setCustomValidity("Username is too short");
+                }
+                if(username.value.trim().length > 20){
+                    username.setCustomValidity("Username is too long");
+                }
+                if(password1.value.trim().length <= 8){
+                    password1.setCustomValidity("Password is unsafe / at least 8 char");
+                }
+                if(password1.value.trim() !== password2.value.trim()){
+                    password2.setCustomValidity("Passwords are different");
+                }
+                if(!form.reportValidity()){return;}
+                
+                try{
+                    let resp = await fetch("/login/register",{
+                        method:"POST",
+                        headers:{
+                            "Content-type":"application/json"
+                        },
+                        body:JSON.stringify({
+                            username:username.value,
+                            password1:password1.value,
+                            password2:password2.value
+                        })
+                    });
+                    if(!resp.ok){
+                        throw new Error("fail to connect with controller");
+                    }
+                    let data = await resp.json();
+                    if(data.code === "200"){
+                        alert("Data save successfully");
+                        setTimeout(() => {
+                           location.href="./LoginPage.html" 
+                        }, 2000);
+                    }else{
+                        throw new Error("fail to save data");
+                    }
+                }catch(error){
+                    warn.textContent = error;
+                }
+            })
+        </script>
+    </body>
+</html>

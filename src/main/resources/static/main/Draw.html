@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>LuckyDraw2 Draw</title>
+        <style>
+            html,body{
+                height: 100%;
+                margin: 0;
+            }
+            body{
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+                background-color: black;
+            }
+            .topbar{
+                height: 10%;
+                display: flex;
+                flex-shrink: 0;
+                flex-direction: row;
+                align-items: center;
+                border: 1px solid rgb(0,210,0);
+                color: rgb(0,210,0);
+            }
+            .terminal{
+                margin: 1em 2em 1em 2em;
+                font-size: 1.5em;
+                font-weight: bold;
+                cursor: pointer;
+                transition: margin 500ms;
+            }
+            .terminal:hover{
+                margin: 1em 3em 1em 1em;
+            }
+            .topbaritem{
+                display: flex;
+                flex:1;
+                justify-content: center;
+                align-items: center;
+                gap:2em;
+            }
+            .content{
+                display: flex;
+                flex: 1;
+                justify-content: center;
+                align-items: center;
+                color: rgb(0,210,0);
+            }
+            .bottombar{
+                height: 10%;
+                display: flex;
+                flex-shrink: 0;
+                border: 1px solid rgb(0,210,0);
+                color: rgb(0,210,0);
+            }
+            .drawbuttons{
+                margin-left: auto;
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                gap:2em;
+                padding: 0.5em 2em;   
+            }
+            .drawbuttons div{
+                border: 1px solid;
+                padding: 0.5em 2em;
+                cursor: pointer;
+                transition: background-color 500ms, color 500ms;
+            }
+            .drawbuttons div:hover{
+                background-color: rgb(0,210,0);
+                color: black;
+            }
+            .record{
+                display: flex;
+                flex-direction: column;
+                gap: 0.5em;
+                justify-content: center;
+                margin: 0.5em;
+            }
+            .singledraw{
+                display: flex;
+                border:0.1px solid;
+                box-sizing: border-box;
+                width: 8em;
+                height: 12em;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                white-space: pre-line;
+            }
+            .multipledraw{
+                display: none;
+                flex-direction: column;
+                gap:3em;
+            }
+            .multipledrawcolumn{
+                display: flex;
+                flex-direction: row;
+                gap: 5em;
+                white-space: pre-line;
+            }
+            .multipledrawcolumn > div{
+                display: flex;
+                border:0.1px solid;
+                box-sizing: border-box;
+                width: 8em;
+                height: 12em;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                white-space: pre-line;
+                margin: 2em;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="topbar">
+            <div class="terminal" id="terminal">&lt&lt Terminal</div>
+            <div class="topbaritem">
+                <div id="username">Username: </div>
+                <div id="token">Token:</div>
+                <div id="cash">Cash:</div>
+                <div id="parameter">Parameter:</div>
+            </div>
+        </div>
+        <div class="content">
+            <div class="singledraw" id="singledraw">data</div>
+            <div class="multipledraw" id="multipledraw">
+                <div class="multipledrawcolumn">
+                    <div>data</div>
+                    <div>data</div>
+                    <div>data</div>
+                    <div>data</div>
+                    <div>data</div>
+                </div>
+                <div class="multipledrawcolumn">
+                    <div>data</div>
+                    <div>data</div>
+                    <div>data</div>
+                    <div>data</div>
+                    <div>data</div>
+                </div>
+            </div>
+        </div>
+        <div class="bottombar">
+            <div class="record">
+                <div id="epicg">epic:</div>
+                <div id="legendaryg">legendary:</div>
+            </div>
+            <div class="drawbuttons">
+                <div id="drawonce">Draw in once</div>
+                <div id="drawtenth">Draw in tenth</div>
+            </div>
+        </div>
+    </body>
+    <script src="../js/auth.js"></script>
+    <script src="../js/resource.js"></script>
+    <script src="../js/draw.js"></script>
+    <script>
+        const terminal = document.getElementById("terminal");
+        terminal.addEventListener("click",()=>{
+            window.location.href = "./Terminal.html";
+        });
+
+        let resource = null;
+        const username = document.getElementById("username");
+        const token = document.getElementById("token");
+        const cash = document.getElementById("cash");
+        const parameter = document.getElementById("parameter");
+        async function setResource(){
+            try{
+                username.textContent = "Name: "+await getUsername();
+                resource = await getResource();
+                token.textContent = "Token: "+resource.tokens+" M";
+                cash.textContent = "Cash: "+resource.cash+" dollars";
+                parameter.textContent = "Parameter: "+resource.parameter+" B";
+            }catch(error){
+                window.alert(error);
+            }
+        }
+
+        const epicg = document.getElementById("epicg");
+        const legendaryg = document.getElementById("legendaryg");
+        async function setGuarantee(){
+            try{
+                epicg.textContent = "Epic Guarantee: "+await getEpicGuarantee();
+                legendaryg.textContent = "Legendary Guarantee:"+await getLegendaryGuarantee();
+            }catch(error){
+                window.alert(error);
+            }
+        }
+
+        const drawonce = document.getElementById("drawonce");
+        const drawtenth = document.getElementById("drawtenth");
+        const singledraw = document.getElementById("singledraw");
+        const multipledraw = document.getElementById("multipledraw");
+        drawonce.addEventListener("click",async ()=>{
+            try{
+                singledraw.style.display = "flex";
+                multipledraw.style.display = "none";
+                const rewards = await drawInOnce();
+                if(rewards.length === 1){
+                    singledraw.textContent = getReward(rewards[0]);
+                }else if(rewards.length === 2){
+                    singledraw.textContent = getRewardRepeatedly(rewards);
+                }
+                setResource();
+                setGuarantee();
+            }catch(error){
+                window.alert(error);
+            }
+        });
+        drawtenth.addEventListener("click",async ()=>{
+            try{
+                multipledraw.style.display = "flex";
+                singledraw.style.display = "none";
+            }catch(error){
+                window.alert(error);
+            }
+        });
+
+        // if(requireLogin()){
+        //     identifyUser();
+        //     setResource();
+        //     setGuarantee();
+        // }
+    </script>
+</html>

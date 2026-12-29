@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>LuckyDraw2 Terminal</title>
+        <style>
+            html, body{
+                margin: 0;
+                height: 100vh;
+            }
+            body{
+                display: flex;
+                flex-direction: column;
+                background-color: black;
+                overflow: hidden;
+                height:100vh;
+                margin:0;
+            }
+            .main{
+                display: flex;
+                flex-direction: row;
+                flex: 1;
+                min-height: 0; 
+            }
+            .topbar{
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                border: 1px solid green;
+            }
+            .lobby{
+                display: flex;
+                flex-shrink:0;
+                font-size:1em;
+                border: 0.1em solid;
+                padding: 10px 20px;
+                margin: 10px 20px 10px 20px;
+                background-color: black;
+                border: 0.1em solid;
+                border-color: rgb(0, 210, 0);
+                color:rgb(0, 210, 0);
+                cursor: pointer;
+                align-self: flex-start;
+                transition: margin 300ms;
+            }
+            .lobby:hover{
+                margin:10px 30px 10px 10px;
+            }
+            .resource{
+                display: flex;
+                color: rgb(0, 210, 0);
+            }
+            .resource div{
+                padding: 10px 20px;
+            }
+            .draw{
+                color: rgb(0, 210, 0);
+                border: 1px solid rgb(0, 210, 0);
+                padding: 10px 20px;
+                cursor:pointer;
+                transition: 300ms;
+            }
+            .draw:hover{
+                color:black;
+                background-color: rgb(0, 210, 0);
+            }
+            .bar{
+                display: flex;
+                flex-direction:column;
+                width: 40%;
+                min-height: 0;
+                overflow-y: auto;
+                color: rgb(0, 210, 0); 
+            }
+            .column{
+                display: flex;
+                flex-direction:row;
+                flex-shrink:0;
+                justify-content: space-between;
+                padding: 10px 10px;
+                white-space: nowrap;
+            }  
+            .unlock{
+                cursor: pointer;
+                flex-shrink:0;
+            }
+            .lock{
+                color:grey;
+                flex-shrink:0;
+            }
+            .owned{
+                color: gold;
+                flex-shrink:0;
+            }
+            .detail{
+                color:rgb(0, 210, 0);
+                border: 1px solid;
+                width: 100%;
+                height: auto;
+                padding: 0.5em 1em;
+                align-self: flex-start;
+                z-index: 100;
+            }
+            .operation{
+                padding:0.5em 1em;
+                border: 1px solid;
+                cursor:pointer;
+                transition: padding 300ms;
+            }
+            .operation:hover{
+                padding: 0.5em 2em;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="topbar">
+            <div class="lobby" id="lobby">&lt&lt Lobby</div>
+            <div class="resource">
+                <div id="username">Username:</div>
+                <div id="usercash">Cash:</div>
+            </div>
+            <div class="draw" id="draw">Draw &gt&gt</div>
+        </div>
+        <div class="main">
+            <div class="bar">
+                <div class="column">
+                    <div>&gt Agent:  Qwen : 0 dollers </div>
+                    <div class="unlock" id="qwen" name="Qwen" data-price="0">&lt&lt Details</div>
+                </div>
+                <div class="column">
+                    <div>&gt Agent:  Doubao : 10 dollers </div>
+                    <div class="unlock" id="doubao" name="Doubao" data-price="10">&lt&lt Details</div>
+                </div>
+                <div class="column">
+                    <div>&gt Agent:  Minimax : 10 dollers </div>
+                    <div class="unlock" id="minimax" name="Minimax" data-price="10">&lt&lt Details</div>
+                </div>
+                <div class="column">
+                    <div>&gt Agent:  GPT 3 Pluvis : 50 dollers </div>
+                    <div class="unlock" id="pluvis" name="GPT 3 Pluvis" data-price="50">&lt&lt Details</div>
+                </div>
+                <div class="column">
+                    <div>&gt Agent:  Claude Fragement 3 : 70 dollers </div>
+                    <div class="unlock" id="fragement" name="Claude Fragement 3" data-price="70">&lt&lt Details</div>
+                </div>
+                <div class="column">
+                    <div>&gt Agent:  Deepseek Rice 2 : 50 dollers </div>
+                    <div class="unlock" id="rice" name="Deepseek Rice 2" data-price="50">&lt&lt Details</div>
+                </div>
+                <div class="column">
+                    <div>&gt Agent:  Llama : 70 dollers </div>
+                    <div class="unlock" id="llama" name="Llama" data-price="70">&lt&lt Details</div>
+                </div>
+                <div class="column">
+                    <div>&gt Agent:  GPT 4 Setlla : 200 dollers </div>
+                    <div class="lock" id="setlla" name="GPT 4 Setlla" data-price="200">&lt&lt Details</div>
+                </div>
+                <div class="column">
+                    <div>&gt Agent:  Claude Lyric 5 : 250 dollers </div>
+                    <div class="lock" id="lyric" name="Claude Lyric 5" data-price="250">&lt&lt Details</div>
+                </div>
+                <div class="column">
+                    <div>&gt Agent:  Deepseek Wheat 3 : 200 dollers </div>
+                    <div class="lock" id="wheat" name="Deepseek Wheat 3" data-price="200">&lt&lt Details</div>
+                </div>
+                <div class="column">
+                    <div>&gt Agent:  Gemini electron : 200 dollers </div>
+                    <div class="lock" id="electron" name="Gemini electron" data-price="200">&lt&lt Details</div>
+                </div>
+                <div class="column">
+                    <div>&gt Agent:  GLM Poison : 150 dollers </div>
+                    <div class="lock" id="poison" name="GLM Poison" data-price="150">&lt&lt Details</div>
+                </div>
+                <div class="column">
+                    <div>&gt Agent:  Kimi SunRival : 150 dollers </div>
+                    <div class="lock" id="sunrival" name="Kimi SunRival" data-price="150">&lt&lt Details</div>
+                </div>
+                <div class="column">
+                    <div>&gt Agent:  Copilot : 100 dollers </div>
+                    <div class="lock" id="copilot" name="Copilot" data-price="100">&lt&lt Details</div>
+                </div>
+            </div>
+            <div class="detail">
+                <label>Detail:</label><br>
+                <label>Agent Version:</label><label id="charactername"></label><br>
+                <label>Rarity:       </label><label id="rarity"       ></label><br>
+                <label>Base token:   </label><label id="base_token"   ></label><br>
+                <label>Context limit:</label><label id="context_limit"></label><br>
+                <label>Cache rate:   </label><label id="cache_rate"   ></label><br>
+                <label>RAM cost:     </label><label id="ram_cost"     ></label><br>
+                <label>Multimodal:   </label><label id="multimodal"   ></label><br>
+                <label>Skill plan:   </label><label id="skill_plan"   ></label><br>
+                <label>Skill exec:   </label><label id="skill_exec"   ></label><br>
+                <label>Skill review: </label><label id="skill_review" ></label><br>
+                <label>Harness:      </label><label id="harness"      ></label>
+                <div class="operation" id="deploy">&gt&gt Deploy</div>
+            </div>
+        </div>
+    </body>
+    <script src="../js/auth.js"></script>
+    <script src="../js/resource.js"></script>
+    <script src="../js/usercharacter.js"></script>
+    <script>
+
+        const lobby = document.getElementById("lobby");
+        lobby.addEventListener('click',()=>{window.location.href="./Lobby.html"});
+    
+        const username = document.getElementById("username");
+        const usercash = document.getElementById("usercash");
+        let resource = null;
+        async function setRecource(){
+            try{
+                username.textContent = "Username: "+await getUsername();
+                resource = await getResource();
+                usercash.textContent = "Cash: "+resource.cash+" dollars";
+            }catch(error){
+                window.alert(error);
+            }
+        }
+
+        if(requireLogin()){
+            identifyUser();
+            setRecource();
+        }
+
+        //Attribute
+        const name = document.getElementById("charactername");
+        const rarity = document.getElementById("rarity");
+        const base_token = document.getElementById("base_token");
+        const context_limit = document.getElementById("context_limit");
+        const cache_rate = document.getElementById("cache_rate");
+        const ram_cost = document.getElementById("ram_cost");
+        const multimodal = document.getElementById("multimodal");
+        const skill_plan = document.getElementById("skill_plan");
+        const skill_exec = document.getElementById("skill_exec");
+        const skill_review = document.getElementById("skill_review");
+        const harnessname = document.getElementById("harness");
+        //Character
+        const qwen = document.getElementById("qwen");
+        const doubao = document.getElementById("doubao");
+        const minimax = document.getElementById("minimax");
+        const pluvis = document.getElementById("pluvis");
+        const fragement = document.getElementById("fragement");
+        const rice = document.getElementById("rice");
+        const llama = document.getElementById("llama");
+        const setlla = document.getElementById("setlla");
+        const lyric = document.getElementById("lyric");
+        const wheat = document.getElementById("wheat");
+        const electron = document.getElementById("electron");
+        const poison = document.getElementById("poison");
+        const sunrival = document.getElementById("sunrival");
+        const copilot = document.getElementById("copilot");
+        //method
+        const characters = [qwen,doubao,minimax,pluvis,fragement,rice,llama,setlla,lyric,wheat,electron,poison,sunrival,copilot];
+        characters.forEach(async (component) => {
+            showdetail(component);
+            const owned = await hasCharacter(component.getAttribute("name").trim());
+            if(owned){
+                component.classList.toggle("owned");
+                component.textContent = "Owned";
+            }
+        });
+        
+        let currentcomponent = null;
+        async function showdetail(component){
+            component.addEventListener('click',async () => {
+                if(component.classList.contains("lock") || component.classList.contains("owned")){
+                    window.alert("Can not execute");
+                    return;
+                }
+                if(resource.cash < Number(component.getAttribute("data-price"))){
+                    window.alert("No enough money");
+                    return;
+                }
+                if(component.getAttribute("name").trim() !== ""){
+                    try{
+                        const resp = await apiFetch("/character/findai",{
+                            method:"POST",
+                            headers:{
+                                "Content-Type":"application/json"
+                            },
+                            body:JSON.stringify({"charactername":component.getAttribute("name").trim()})
+                        });
+                        if(!resp.ok){
+                            const text = await resp.text();
+                            throw new Error("fail to connect controller and "+text);
+                        }
+                        const data = await resp.json();
+                        const character = data.o.character;
+                        const harness = data.o.harness;
+                        name.textContent          = character.charactername;
+                        rarity.textContent        = character.rarity;
+                        base_token.textContent    = character.base_token+"K";
+                        context_limit.textContent = character.context_limit+"K";
+                        cache_rate.textContent    = character.cache_rate;
+                        ram_cost.textContent      = character.ram_cost+"G";
+                        multimodal.textContent    = character.multimodal||"None";
+                        skill_plan.textContent    = character.skill_plan||"None";
+                        skill_exec.textContent    = character.skill_exec||"None";
+                        skill_review.textContent  = character.skill_review||"None";
+                        harnessname.textContent   = (harness?harness.harnessname:"None");
+                        currentcomponent = component;
+                    }catch(error){
+                        window.alert(error);
+                    }
+                }
+            });
+        }
+
+        const deploy = document.getElementById("deploy");
+        deploy.addEventListener("click",async (e)=>{
+            e.preventDefault();
+            if(currentcomponent !== null){
+                try{
+                    await updateResource(0,-Number(currentcomponent.getAttribute("data-price")),0);
+                    await gainCharacter(currentcomponent.getAttribute("name").trim());
+                    await setRecource();
+                    currentcomponent.classList.toggle("owned");
+                    currentcomponent.textContent = "Owned";
+
+                    currentcomponent = null;
+                    name.textContent          = "";
+                    rarity.textContent        = "";
+                    base_token.textContent    = "";
+                    context_limit.textContent = "";
+                    cache_rate.textContent    = "";
+                    ram_cost.textContent      = "";
+                    multimodal.textContent    = "";
+                    skill_plan.textContent    = "";
+                    skill_exec.textContent    = "";
+                    skill_review.textContent  = "";
+                    harnessname.textContent   = "";
+                }catch(error){
+                    window.alert(error);
+                }
+            }else{
+                window.alert("Illegal operation");
+            }
+        });
+
+        const draw = document.getElementById("draw");
+        draw.addEventListener("click",()=>{
+            window.location.href="./Draw.html";
+        });
+    </script>
+</html>

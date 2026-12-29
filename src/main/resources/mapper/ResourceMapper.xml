@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.greentortoise.luckydraw2.Repository.ResourceMapper">
+<insert id="insertResource">
+INSERT INTO userresource(user_id) VALUES (#{user_id})
+</insert>
+<insert id="insertHarness">
+INSERT INTO userupdate(user_id) VALUES (#{user_id})
+</insert>
+<select id="getResource" resultType="com.greentortoise.luckydraw2.Entity.Resource">
+SELECT * FROM userresource WHERE user_id = #{user_id}
+</select>
+<select id ="getHardware" resultType="com.greentortoise.luckydraw2.Entity.Hardware">
+SELECT * FROM userupdate WHERE user_id = #{user_id}
+</select>
+<update id="updateResource" parameterType="com.greentortoise.luckydraw2.Entity.Resource">
+UPDATE userresource 
+SET tokens = #{tokens},
+cash = #{cash},
+parameter = #{parameter}
+WHERE user_id = #{user_id}
+</update>
+<update id="updateHardware" parameterType="com.greentortoise.luckydraw2.Entity.Hardware">
+UPDATE userupdate
+SET ram_level = #{ram_level},
+ssd_level = #{ssd_level}
+WHERE user_id = #{user_id}
+</update>
+</mapper>

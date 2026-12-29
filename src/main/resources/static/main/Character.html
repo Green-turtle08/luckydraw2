@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>LuckyDraw2 Character</title>
+        <style>
+            * { box-sizing: border-box; }
+            html, body{
+                margin:0;
+                height: 100%;
+            }
+            body{
+                display: flex;
+                height: 100vh;
+                overflow: hidden;
+            }
+            .lobby{
+                padding:15px 20px ;
+                font-size: 1.1em;
+                font-weight: bold;
+                cursor:pointer;
+                transition: padding 500ms;
+            }
+            .lobby:hover{
+                padding: 15px 10px;
+            }
+            .train{
+                padding:15px 50px ;
+                font-size: 1.1em;
+                font-weight: bold;
+                cursor:pointer;
+                transition: padding 500ms;
+            }
+            .train:hover{
+                padding:15px 60px;
+            }
+            .sidebar{
+                display: flex;
+                width: 25%;
+                flex-shrink: 0;
+                height: 100vh;
+                background-color: rgb(50, 50, 50);
+                color: rgb(0, 210, 0);
+                overflow-y: auto;
+                padding: 16px 0;
+                transition: width 500ms;
+            }
+            .navnavbar{
+                width:100%;
+                flex-shrink: 0;
+                overflow-y: auto;
+                transition: width 500ms;
+            }
+            .navnavitem{
+                display: none;
+                flex:1;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 1.5em;
+            }
+            .navnavitemitem{
+                display: flex;
+                flex-direction: row;
+                gap: 2em;
+            }
+            .navnavitemtitle{
+                font-size: 2em;
+                font-weight: bold;
+            }
+            .navnavitemobject{
+                font-weight: bold;
+                border: 1px solid;
+                padding: 0.5em 2em;
+            }
+            .navnavitembutton{
+                border: 1px solid;
+                padding: 0.5em 1em;
+                cursor:pointer;
+                transition: background-color 500ms, color 500ms;
+            }
+            .navnavitembutton:hover{
+                background-color: rgb(0, 210, 0);
+                color: black;
+            }
+            .content{
+                flex:1;
+                height: 100vh;
+                overflow-y: auto;
+                background: black;
+                color:rgb(0, 210, 0);
+                font-size: 0.8em;
+                transition: color 500ms
+            }
+            .content > div{
+                padding: 5px 20px;
+            }
+            .content > label{
+                padding: 5px 0px;
+                font-weight:bold ;
+            }
+            .navitem{
+                position:relative;
+                padding: 10px 20px;
+                white-space: nowrap;
+                width: 10em;
+                cursor:pointer;
+                transition: color 500ms;
+            }
+            .navitem:hover{
+                color: white;
+            }
+            .navitemitem{
+                width: 10em;
+            }
+            .navitembar{
+                display: none;
+                position:absolute;
+                top: 100%;
+                left: 0;
+                width: 11em;
+                background-color:rgb(50, 50, 50);
+                border: 0.1em solid;
+                border-color: rgb(0, 210, 0);
+                z-index: 100;
+            }
+            .navitem_unlock{
+                color:rgb(0, 210, 0);
+                padding: 8px 16px;
+                cursor:pointer;
+                transition: color 500ms;
+            }
+            .navitem_unlock:hover{
+                color: white;
+            }
+            .navitem_lock{
+                color:grey;
+                padding: 8px 16px;
+                cursor: default;
+                pointer-events: none;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="sidebar" id="sidebar">
+            <div class="navnavbar" id="navnavbar">
+                <div class="lobby" id="lobby">&lt&lt Lobby</div>
+                <div class="train" id="train">Train &gt&gt</div>
+                <div class="navitem" id="gptitem">
+                    <div class="navitemitem">GPT</div>
+                    <div class="navitembar" id="gptbar">
+                        <div class="navitem_lock" id="lux">GPT 6 Lux</div>
+                        <div class="navitem_lock" id="setlla">GPT 4 Setlla</div>
+                        <div class="navitem_lock" id="pluvis">GPT 3 Pluvis</div>
+                    </div>
+                </div>
+                <div class="navitem" id="claudeitem">
+                    <div class="navitemitem">Claude</div>
+                    <div class="navitembar" id="claudebar">
+                        <div class="navitem_lock" id="chronicle">Claude Chronicle 6</div>
+                        <div class="navitem_lock" id="lyric">Claude Lyric 5</div>
+                        <div class="navitem_lock" id="fragement">Claude Fragement 3</div>
+                    </div>
+                </div>
+                <div class="navitem" id="deepseekitem">
+                    <div class="navitemitem">Deepseek</div>
+                    <div class="navitembar" id="deepseekbar">
+                        <div class="navitem_lock" id="cereal">Deepseek Cereal 4</div>
+                        <div class="navitem_lock" id="wheat">Deepseek Wheat 3</div>
+                        <div class="navitem_lock" id="rice">Deepseek Rice 2</div>
+                    </div>
+                </div>
+                <div class="navitem" id="geminiitem">
+                    <div class="navitemitem">Gemini</div>
+                    <div class="navitembar" id="geminibar">
+                        <div class="navitem_lock" id="atom">Gemini atom</div>
+                        <div class="navitem_lock" id="electron">Gemini electron</div>
+                    </div>
+                </div>
+                <div class="navitem" id="grokitem">
+                    <div class="navitemitem">Grok</div>
+                    <div class="navitembar" id="grokbar">
+                        <div class="navitem_lock" id="porn">Grok Porn</div>
+                    </div>
+                </div>
+                <div class="navitem" id="kimiitem">
+                    <div class="navitemitem">Kimi</div>
+                    <div class="navitembar" id="kimibar">
+                        <div class="navitem_lock" id="sunrival">Kimi SunRival</div>
+                    </div>
+                </div>
+                <div class="navitem" id="glmitem">
+                    <div class="navitemitem">GLM</div>
+                    <div class="navitembar" id="glmbar">
+                        <div class="navitem_lock" id="poison">GLM Poison</div>
+                    </div>
+                </div>
+                <div class="navitem navitemitem navitem_lock" id="copilot">Copilot</div>
+                <div class="navitem navitemitem navitem_lock" id="qwen">Qwen</div>
+                <div class="navitem navitemitem navitem_lock" id="doubao">Doubao</div>
+                <div class="navitem navitemitem navitem_lock" id="minimax">Minimax</div>
+                <div class="navitem navitemitem navitem_lock" id="llama">Llama</div>
+            </div>
+            <div class="navnavitem" id="navnavitem">
+                <div class="navnavitemitem">
+                    <div id="username">Username: </div>
+                    <div id="parameter">Parameter: </div>
+                </div>
+                <div class="navnavitemtitle">TRAIN</div>
+                <div class="navnavitemobject">NULL</div>
+                <div class="navnavitemitem">
+                    <div id="navlevel">Level: </div>
+                    <div id="navharness">Harness:</div>
+                </div>
+                <div class="navnavitemitem">
+                    <div class="navnavitembutton">Level up</div>
+                    <div class="navnavitembutton">Equip harness</div>
+                </div>
+            </div>
+        </div>
+        <div class="content" id="content">
+            <div id="charactername">Agent Version:</div><br>
+            <div id="rarity">Rarity:</div><br>
+            <div id="level">Level:</div><br>
+            <label>======================================================</label><br>
+            <label>=== Basic information</label><br>
+            <label>======================================================</label>
+            <div id="base_token">Base token: </div><br>
+            <div id="context_limit">Context limit:</div><br>
+            <div id="cache_rate">Cache rate:</div><br>
+            <div id="ram_cost">RAM cost:</div><br>
+            <div id="multimodal">Multimodal:</div><br>
+            <label>======================================================</label><br>
+            <label>=== Skill and effect</label><br>
+            <label>======================================================</label>
+            <div id="skill_plan">Skill plan:</div><br>
+            <div id="skill_exec">Skill execution:</div><br>
+            <div id="skill_review">Skill review:</div><br>
+            <label>======================================================</label><br>
+            <label>=== Harness and extra</label><br>
+            <label>======================================================</label>
+            <div id="harnessname">Harness:</div><br>
+            <div id="harnesseffect">Harness effect:</div>
+            <div></div>
+        </div>
+    </body>
+    <script src="../js/auth.js"></script>
+    <script src="../js/resource.js"></script>
+    <script src="../js/usercharacter.js"></script>
+    <script>
+        if(requireLogin()){
+            identifyUser();
+        }
+        
+        const lobby = document.getElementById("lobby");
+        lobby.addEventListener("click",()=>{window.location.href="./Lobby.html";});
+
+        const gptitem = document.getElementById("gptitem");
+        const gptbar = document.getElementById("gptbar");
+        const claudeitem = document.getElementById("claudeitem");
+        const claudebar = document.getElementById("claudebar");
+        const deepseekitem = document.getElementById("deepseekitem");
+        const deepseekbar = document.getElementById("deepseekbar");
+        const geminiitem = document.getElementById("geminiitem");
+        const geminibar = document.getElementById("geminibar");
+        const grokitem = document.getElementById("grokitem");
+        const grokbar = document.getElementById("grokbar");
+        const kimiitem = document.getElementById("kimiitem");
+        const kimibar = document.getElementById("kimibar");
+        const glmitem = document.getElementById("glmitem");
+        const glmbar = document.getElementById("glmbar");
+        const allbar = document.querySelectorAll(".navitembar");
+        subwindow(gptitem,gptbar);
+        subwindow(claudeitem,claudebar);
+        subwindow(deepseekitem,deepseekbar);
+        subwindow(geminiitem,geminibar);
+        subwindow(grokitem,grokbar);
+        subwindow(kimiitem,kimibar);
+        subwindow(glmitem,glmbar);
+        function subwindow(item,bar){
+            window.addEventListener("click",()=>{
+                bar.style.display = "none";
+                sidebar.style.width = "25%";
+                content.style.color = "rgb(0, 210, 0)";
+                navnavbar.style.width = "100%";
+                navnavitem.style.display = "none";
+            });
+            item.addEventListener("click",e=>{
+                e.stopPropagation();
+                allbar.forEach(b=>{
+                    if(b!==bar){b.style.display="none";};
+                });
+                bar.style.display = (bar.style.display === "block")?"none":"block";
+            });
+        }
+
+        //ai
+        const lux = document.getElementById("lux");
+        const setlla = document.getElementById("setlla");
+        const pluvis = document.getElementById("pluvis");
+        const chronicle = document.getElementById("chronicle");
+        const lyric = document.getElementById("lyric");
+        const fragement = document.getElementById("fragement");
+        const cereal = document.getElementById("cereal");
+        const wheat = document.getElementById("wheat");
+        const rice = document.getElementById("rice");
+        const atom = document.getElementById("atom");
+        const electron = document.getElementById("electron");
+        const porn = document.getElementById("porn");
+        const sunrival = document.getElementById("sunrival");
+        const poison = document.getElementById("poison");
+        const copilot = document.getElementById("copilot");
+        const qwen = document.getElementById("qwen");
+        const doubao = document.getElementById("doubao");
+        const minimax = document.getElementById("minimax");
+        const llama = document.getElementById("llama");
+        //display
+        const charactername = document.getElementById("charactername");
+        const rarity = document.getElementById("rarity");
+        const level = document.getElementById("level");
+        const base_token = document.getElementById("base_token");
+        const context_limit = document.getElementById("context_limit");
+        const cache_rate = document.getElementById("cache_rate");
+        const ram_cost = document.getElementById("ram_cost");
+        const multimodal = document.getElementById("multimodal");
+        const skill_plan = document.getElementById("skill_plan");
+        const skill_exec = document.getElementById("skill_exec");
+        const skill_review = document.getElementById("skill_review");
+        const harnessname = document.getElementById("harnessname");
+        const harnesseffect = document.getElementById("harnesseffect");
+        //load
+        const characters = [setlla,pluvis,lyric,fragement
+        ,wheat,rice,electron,porn,sunrival,poison,copilot
+        ,qwen,doubao,minimax,llama];
+        characters.forEach(async (component)=>{
+            showData(component);
+            if(await hasCharacter(component.textContent.trim())){
+                component.classList.add("navitem_unlock");
+                component.classList.remove("navitem_lock");
+            }
+        });
+
+        function showData(component){
+            component.addEventListener("click",async ()=>{
+                if(component.classList.contains("navitem_lock")){
+                    window.alert("Require unlocking");
+                    return;
+                }
+                try{
+                    const resp = await apiFetch("/character/findai",{
+                        method:"POST",
+                        headers:{
+                            "Content-Type":"application/json"
+                        },
+                        body:JSON.stringify({"charactername":component.textContent.trim()})
+                    });
+                    if(!resp.ok){
+                        throw new Error("Fail to connect with controller and "+await resp.text());
+                    }
+                    const data = await resp.json();
+                    const character = data.o.character;
+                    const harness = data.o.harness;
+                    const characterlevel = await getLevel(character.charactername);
+                    charactername.textContent = "Agent version: "+character.charactername;
+                    rarity.textContent = "Rarity: "+character.rarity;
+                    level.textContent = "Level: "+ ((characterlevel >= 3)?"Lv."+characterlevel+"(MAX)":"Lv."+characterlevel);
+                    base_token.textContent = "Base token: "+character.base_token+"K";
+                    context_limit.textContent = "Context limit: "+character.context_limit+"K";
+                    cache_rate.textContent = "Cache rate: "+character.cache_rate;
+                    ram_cost.textContent = "RAM cost: "+character.ram_cost+"G";
+                    multimodal.textContent = "Multimodal: " + (character.multimodal || "None");
+                    skill_plan.textContent = "Skill Plan: " + (character.skill_plan || "None");
+                    skill_exec.textContent = "Skill execution: " + (character.skill_exec || "None");
+                    skill_review.textContent = "Skill review: " + (character.skill_review || "None");
+                    if(harness && harness.harnessname){
+                        harnessname.textContent = "Harness: "+ harness.harnessname;
+                        harnesseffect.textContent = "Harness effect: "+ harness.harness_skill;
+                    }else{
+                        harnessname.textContent = "Harness: None";
+                        harnesseffect.textContent = "";
+                    }
+                }catch(error){
+                    window.alert(error);
+                }
+            });
+        }
+
+        const train = document.getElementById("train");
+        const sidebar = document.getElementById("sidebar");
+        const content = document.getElementById("content");
+        const navnavbar = document.getElementById("navnavbar");
+        const navnavitem = document.getElementById("navnavitem");
+        train.addEventListener("click",(e)=>{
+            e.stopPropagation();
+            sidebar.style.width = (sidebar.style.width === "25%")?"80%":"25%";
+            content.style.color = (content.style.color === "rgb(0, 210, 0)")?"black":"rgb(0, 210, 0)";
+            navnavbar.style.width = (navnavbar.style.width === "100%")?"31.25%":"100%";
+            setTimeout(() => {
+                navnavitem.style.display = (navnavitem.style.display==="none")?"flex":"none";
+            }, 300);
+        });
+    </script>
+</html>

@@ -1,0 +1,90 @@
+<DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>LuckyDraw2 Recharge</title>
+    </head>
+    <body>
+        <div id="wrapper">
+            <div id="content">
+                <label id="username">Name:</label>
+                <label id="usertoken">Tokens:</label>
+                <label id="usercash">Cash:</label>
+                <label id="userparameter">Parameter:</label>
+                <form id="rechargetoken">
+                    <label>Obtain 8080M tokens</label>
+                    <label>Require 648 dollers</label>
+                    <button type="submit" name="tokenpurchase">Purchase</button>
+                </form>
+                <form id="rechargecash">
+                    <label>Obtain 8080M cash</label>
+                    <label>Require 648 dollers</label>
+                    <button type="submit" name="cashpurchase">Purchase</button>
+                </form>
+                <form id="rechargeparameter">
+                    <label>Obtain 8080M tokens</label>
+                    <label>Require 648 dollers</label>
+                    <button type="submit" name="parameterpurchase">Purchase</button>
+                </form>
+            </div>
+        </div>
+    </body>
+    <script src="../js/auth.js"></script>
+    <script src="../js/resource.js"></script>
+    <script>
+        if(requireLogin()){
+            identifyUser();
+            loadResource();
+        }
+        const username = document.getElementById("username");
+        const usertoken = document.getElementById("usertoken");
+        const usercash = document.getElementById("usercash");
+        const userparameter = document.getElementById("userparameter");
+        async function loadResource(){
+            try{
+                const name = await getUsername();
+                const resource = await getResource();
+                username.textContent = "Username: "+name+"\t";
+                usertoken.textContent = "Tokens: "+resource.tokens+"\t";
+                usercash.textContent = "Cash: "+resource.cash+"\t";
+                userparameter.textContent = "Parameter"+resource.parameter;
+            }catch(error){
+                window.alert(error);
+            }
+        }
+
+        const tokenform = document.getElementById("rechargetoken");
+        const cashform = document.getElementById("rechargecash");
+        const parameterform = document.getElementById("rechargeparameter");
+        tokenform.addEventListener("submit",async (event)=>{
+            event.preventDefault();
+            try{
+                await updateResource(8080,0,0);
+                window.alert("Purchase successfully");
+                loadResource();
+            }catch(error){
+                window.alert(error);
+            }
+        });
+        cashform.addEventListener("submit",async (event)=>{
+            event.preventDefault();
+            try{
+                await updateResource(0,8080,0);
+                window.alert("Purchase successfully");
+                loadResource();
+            }catch(error){
+                window.alert(error);
+            }
+        });
+        parameterform.addEventListener("submit",async (event)=>{
+            event.preventDefault();
+            try{
+                await updateResource(0,0,8080);
+                window.alert("Purchase successfully");
+                loadResource();
+            }catch(error){
+                window.alert(error);
+            }
+        });
+    </script>
+</html>

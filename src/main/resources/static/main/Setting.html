@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>LuckyDraw2 Setting</title>
+    </head>
+    <body>
+        <label id="earn">Earn resource</label>
+        <script src="../js/auth.js"></script>
+        <script>
+            if(requireLogin()){
+                identifyUser();
+            }
+            
+            const earn = document.getElementById("earn");
+            earn.addEventListener("click",()=>{
+                window.location.href = "../Setting/Recharge.html";
+            });
+        </script>
+    </body>
+</html>

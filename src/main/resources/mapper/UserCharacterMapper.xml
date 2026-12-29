@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.greentortoise.luckydraw2.Repository.UserCharacterMapper">
+    <insert id="gainCharacter">
+    INSERT INTO usercharacter(user_id,character_id) VALUES (#{user_id},#{character_id})
+    </insert>
+    <select id="hasCharacter" resultType="java.lang.Integer">
+    SELECT COUNT(*) FROM usercharacter
+    WHERE user_id=#{user_id} AND character_id=#{character_id}
+    </select>
+    <select id="getCharacterLevel" resultType="java.lang.Integer">
+    SELECT character_level FROM usercharacter 
+    WHERE user_id=#{user_id} AND character_id=#{character_id}
+    </select>
+    <update id="levelUp">
+    UPDATE usercharacter    
+    SET character_level = #{character_level}
+    WHERE user_id=#{user_id} AND character_id=#{character_id}
+    </update>
+    <select id="hasHarness" resultType="java.lang.Boolean">
+    SELECT has_harness FROM usercharacter 
+    WHERE user_id=#{user_id} AND character_id=#{character_id}
+    </select>
+    <select id="equipHarness" resultType="java.lang.Boolean">
+    SELECT equip_harness FROM usercharacter 
+    WHERE user_id=#{user_id} AND character_id=#{character_id}
+    </select>
+    <update id="gainHarness">
+    UPDATE usercharacter 
+    SET has_harness = true
+    WHERE user_id=#{user_id} AND character_id=#{character_id}
+    </update>
+    <update id="putOnHarness">
+    UPDATE usercharacter 
+    SET equip_harness = true
+    WHERE user_id=#{user_id} AND character_id=#{character_id}
+    </update>
+    <update id="takeoffHarness">
+    UPDATE usercharacter 
+    SET equip_harness = false
+    WHERE user_id=#{user_id} AND character_id=#{character_id}
+    </update>
+    <select id="getUserCharacter" resultType="com.greentortoise.luckydraw2.Entity.UserCharacter">
+    SELECT * FROM usercharacter
+    </select>
+    <select id="hasHarnessById" resultType="java.lang.Integer">
+    SELECT COUNT(*)
+    FROM usercharacter uc
+    JOIN ldcharactertable c ON uc.character_id = c.id
+    WHERE uc.user_id = #{user_id}
+    AND c.harness_id = #{harness_id}
+    AND uc.has_harness = true
+    </select>
+    <update id="gainHarnessById">
+    UPDATE usercharacter uc
+    JOIN ldcharactertable c ON uc.character_id = c.id
+    SET has_harness = true
+    WHERE uc.user_id = #{user_id}
+        AND c.harness_id = #{harness_id}
+        AND uc.has_harness = false
+    </update>
+</mapper>

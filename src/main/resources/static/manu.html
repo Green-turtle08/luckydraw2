@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>LuckyDraw2</title>
+        <style>
+            .center{
+                font-size: 3em;
+                text-align: center;
+            }
+            .title{
+                font-size: 1.5em;
+            }
+            .button{
+                border-style: solid;
+                padding : 0.2em 1em;
+                transition: padding 500ms;
+            }
+            .button:hover{
+                padding: 0.2em 3em;
+            }
+            .button:active{
+                color:white;
+                background-color: black;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="wrapper" class="center">
+            <div id="content">
+                <label class="title">LuckyDraw2</label><br><br>
+                <label id="start" class="button">Start</label><br><br>
+                <label id="login" class="button">Log in</label>
+            </div>
+        </div>
+    </body>
+    <script src="./js/auth.js"></script>
+    <script src="./js/verticalcenter.js"></script>
+    <script>
+        const wrapper = document.getElementById("wrapper");
+        const content = document.getElementById("content");
+        verticalCenter(wrapper,content);
+
+        const start = document.getElementById("start");
+        const login = document.getElementById("login");
+        start.addEventListener('click',()=>{
+            window.location.href = "./main/Lobby.html";
+        });
+        login.addEventListener('click',()=>{
+            if(getToken()){
+                window.alert("You have been logged in");
+                window.location.href = "./main/Lobby.html";
+                return;
+            }
+            window.location.href = "./login/LoginPage.html";
+        })
+    </script>
+</html>

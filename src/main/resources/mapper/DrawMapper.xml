@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.greentortoise.luckydraw2.Repository.DrawMapper">
+<insert id="insertDraw">
+INSERT INTO drawrelated(user_id) VALUES (#{user_id})
+</insert>
+<update id="updateAllData" parameterType="com.greentortoise.luckydraw2.Entity.Draw">
+UPDATE drawrelated
+SET rareg = #{rareg},
+epicg = #{epicg},
+legendaryg = #{legendaryg},
+upg = #{upg},
+uptarget = #{uptarget}
+WHERE user_id = #{user_id}
+</update>
+<select id="getDraw" resultType="com.greentortoise.luckydraw2.Entity.Draw">
+SELECT * FROM drawrelated
+</select>
+<select id="getAvailableHarnesses" resultType="java.lang.Integer">
+SELECT DISTINCT h.* 
+FROM characterequipment h
+JOIN ldcharactertable c ON h.id = c.harness_id
+JOIN usercharacter uc ON c.id = uc.character_id
+WHERE uc.user_id = #{user_id}
+</select>
+</mapper>

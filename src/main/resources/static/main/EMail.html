@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>LuckyDraw2 EMail</title>
+        <style>
+            body, html{
+                margin:0;
+                height: 100%;
+            }
+            body{
+                display: flex;
+                flex-direction: column;
+                color: rgb(0,210,0);
+                background-color: black;
+                overflow: hidden;
+            }
+            .navbar{
+                display: flex;
+                height: 10%;
+                flex-direction: row;
+                align-items: center;
+                border: 1px solid;
+                gap:0.5em
+            }
+            .lobby{
+                margin: 1em 2em 1em 2em;
+                transition: margin 500ms;
+                font-size: 1.5em;
+                font-weight: bold;
+                cursor: pointer;
+            }
+            .lobby:hover{
+                margin: 1em 3em 1em 1em;
+            }
+            .content{
+                display: flex;
+                flex: 1;
+                flex-direction: row;
+                min-height: 0;
+            }
+            .contentsidebar{
+                display: flex;
+                width: 10%;
+                flex-direction: column;
+                align-items: center;
+                border: 1px solid;
+                overflow-y:auto;
+                min-height: 0;
+                gap: 1em;
+            }
+            .contentsidebaritem{
+                display: flex;
+                flex-shrink: 0;
+                flex-direction: row;
+                gap:0;
+                transition: gap 500ms;
+            }
+            .contentsidebaritem:hover{
+                gap:0.5em;
+            }
+            .contentcontent{
+                display: flex;
+                flex: 1;
+                border:1px solid;
+                padding:1em;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="navbar">
+            <div class="lobby" id="lobby">&lt&lt Lobby</div>
+            <div>E-Mail:</div>
+            <div id="username">Username</div>
+
+        </div>
+        <div class="content">
+            <div class="contentsidebar">
+                <div class="contentsidebaritem">
+                    <div>&gt&gt</div><div>Evelope</div>
+                </div>
+                <div class="contentsidebaritem">
+                    <div>&gt&gt</div><div>Evelope</div>
+                </div>
+                <div class="contentsidebaritem">
+                    <div>&gt&gt</div><div>Evelope</div>
+                </div>
+                <div class="contentsidebaritem">
+                    <div>&gt&gt</div><div>Evelope</div>
+                </div>
+                <div class="contentsidebaritem">
+                    <div>&gt&gt</div><div>Evelope</div>
+                </div>
+            </div>
+            <div class="contentcontent">
+                <div id="contentcontent">
+                    Content Content Content Content Content Content Content Content 
+                    Content Content Content Content Content Content Content Content 
+                    Content Content Content Content Content Content Content Content 
+                    Content Content Content Content Content Content Content Content 
+                    Content Content Content Content Content Content Content Content 
+                    Content Content Content Content Content Content Content Content 
+                    Content Content Content Content Content Content Content Content 
+                    Content Content Content Content Content Content Content Content 
+                    Content Content Content Content Content Content Content Content 
+                    Content Content Content Content Content Content Content Content 
+                    Content Content Content Content Content Content Content Content 
+                    Content Content Content Content Content Content Content Content 
+                    Content Content Content Content Content Content Content Content 
+                </div>
+            </div>
+        </div>
+        <script src="../js/auth.js"></script>
+        <script>
+            const lobby = document.getElementById("lobby");
+            lobby.addEventListener("click",()=>{window.location.href="./Lobby.html";});
+        </script>
+    </body>
+</html>
