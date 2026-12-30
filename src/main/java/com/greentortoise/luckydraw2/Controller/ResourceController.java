@@ -1,5 +1,7 @@
 package com.greentortoise.luckydraw2.Controller;
 
+import javax.naming.spi.DirStateFactory.Result;
+
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -82,17 +84,22 @@ public class ResourceController {
         }
     }
 
-    @PostMapping ("/updatehardware")
-    public ResultDTO<Object> updateHardware(@RequestBody HardwareDTO hardwaredata){
+    @PostMapping ("/updateram")
+    public ResultDTO<Object> updateRAM(){
         int user_id = getUserId();
-        Hardware hardware = service.getHardware(user_id);
-        hardware.setUser_id(user_id);
-        hardware.setRam_level(hardwaredata.ram_level());
-        hardware.setSsd_level(hardwaredata.ssd_level());
-        if(service.updateHardware(hardware)){
+        if(service.updateRAM(user_id)){
             return ResultDTO.ok();
         }else{
-            return ResultDTO.fail("FAIL_TO_UPDATE", "fail to update hardware information", null);
+            return ResultDTO.fail("ILLEGAL_OPERATION", "The level of RAM is max", null);
+        }
+    }
+
+    @PostMapping ("/updatessd")
+    public ResultDTO<Object> updateSSD(){
+        if(service.updateSSD(getUserId())){
+            return ResultDTO.ok();
+        }else{
+            return ResultDTO.fail("ILLEGAL_OPERATION", "The level of SSD is max", null);
         }
     }
 }

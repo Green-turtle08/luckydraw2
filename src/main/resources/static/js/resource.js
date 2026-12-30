@@ -20,7 +20,7 @@ async function getResource(){
     return resource.o;
 }
 
-async function gethardware(){
+async function getHardware(){
     const resp = await apiFetch("/resource/gethardware",{
         method:"GET"
     });
@@ -48,18 +48,20 @@ async function updateResource(tokens,cash,parameter){
     }
 }
 
-async function updateHardware(ram_level,ssd_level){
-    const resp = await apiFetch("/resource/updatehardware",{
-        method:"POST",
-        headers:{
-            "Content-Type":"application/json"
-        },
-        body:JSON.stringify({
-            "ram_level":ram_level,
-            "ssd_level":ssd_level
-        })
+async function updateRAM(){
+    const resp = await apiFetch("/resource/updateram",{
+        method:"POST"
     });
     if(!resp.ok){
-        throw new Error("fail to update hardware infomation");
+        throw new Error("fail to update the RAM");
+    }
+}
+
+async function updateSSD(){
+    const resp = await apiFetch("/resource/updatessd",{
+        method:"POST"
+    });
+    if(!resp.ok){
+        throw new Error("fail to update SSD");
     }
 }

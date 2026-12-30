@@ -58,12 +58,50 @@ public class ResourceService {
     }
 
     @Transactional 
-    public boolean updateHardware(Hardware hardware){
-        int line = mapper.updateHardware(hardware);
-        if(line>0){return true;}
-        else{
-            log.error("Fail to update hardware infomation");
+    public boolean updateRAM(int user_id){
+        Hardware hardware = mapper.getHardware(user_id);
+        if(hardware.getRam_level() >= 5){
+            log.warn("The level of RAM is max");
+            throw new BusinessException("ILLEGAL_OPERATION", "The level of RAM is max");
+        }
+        Resource resource = mapper.getResource(user_id);
+        if(resource.getCash() < 100 ){
+            log.warn("User has not enough cash");
             return false;
+        }
+        resource.setCash(resource.getCash()-100);
+        mapper.updateResource(resource);
+        hardware.setRam_level(hardware.getRam_level()+1);
+        if(mapper.updateHardware(hardware)>0){
+            log.info(user_id+" has update the RAM level");
+            return true;
+        }else{
+            log.error("Fail to update RAM level");
+            throw new BusinessException("SC_INTERNAL_SERVER_ERROR", "Fail to update RAM level");
+        }
+    }
+
+    @Transactional
+    public boolean updateSSD(int user_id){
+        Hardware hardware = mapper.getHardware(user_id);
+        if(hardware.getSsd_level() >= 5){
+            log.warn("The level of SSD is max");
+            throw new BusinessException("ILLEGAL_OPERATION", "The level of SSD is max");
+        }
+        Resource resource = mapper.getResource(user_id);
+        if(resource.getCash() < 100 ){
+            log.warn("User has not enough cash");
+            return false;
+        }
+        resource.setCash(resource.getCash()-100);
+        mapper.updateResource(resource);
+        hardware.setSsd_level(hardware.getSsd_level()+1);
+        if(mapper.updateHardware(hardware)>0){
+            log.info(user_id+" has update the SSD level");
+            return true;
+        }else{
+            log.error("Fail to update SSD level");
+            throw new BusinessException("SC_INTERNAL_SERVER_ERROR", "Fail to update SSD level");
         }
     }
 }

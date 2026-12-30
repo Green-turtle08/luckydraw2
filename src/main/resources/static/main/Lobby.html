@@ -78,7 +78,7 @@
             <li class="navitem"><label id="characters">Charaters</label></li>
             <li class="navitem"><label id="hardware">Hardwares</label></li>
             <li class="navitem"><label id="mail">E-mail</label></li>
-            <li class="navitem"><label>Levels</label></li>
+            <li class="navitem"><label id="level">Levels</label></li>
         </ul>
     </body>
     <script src="../js/auth.js"></script>
@@ -106,6 +106,8 @@
         hardware.addEventListener("click",()=>{window.location.href="./Hardware.html";});
         const mail = document.getElementById("mail");
         mail.addEventListener("click",()=>{window.location.href="./EMail.html";});
+        const level = document.getElementById("level");
+        level.addEventListener("click",()=>{window.location.href="./Level.html";});
 
         const username = document.getElementById("username");
         const usertoken = document.getElementById("usertoken");

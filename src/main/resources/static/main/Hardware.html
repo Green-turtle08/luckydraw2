@@ -61,6 +61,8 @@
             .upgrade{
                 border: 1px solid;
                 padding:0.5em 2em;
+                white-space: pre-line;
+                text-align: center;
                 transition: color 500ms , background-color 500ms;
             }
             .upgrade:hover{
@@ -89,13 +91,60 @@
                 <div id="ssdupgrade" class="upgrade">Upgrade</div>
             </div>
         </div>
-        <scrip src="../js/auth.js"></scrip>
+        <script src="../js/auth.js"></script>
+        <script src="../js/resource.js"></script>
         <script>
             const lobby = document.getElementById("lobby");
             lobby.addEventListener("click",()=>{window.location.href="./Lobby.html"});
 
+            const username = document.getElementById("username");
+            const cash = document.getElementById("cash");
+            const ramlevel = document.getElementById("ramlevel");
+            const ssdlevel = document.getElementById("ssdlevel");
+            async function setResource(){
+                try{
+                    const resource = await getResource();
+                    const hardware= await getHardware();
+                    username.textContent = "Username:"+ await getUsername();
+                    cash.textContent = "Cash: "+ resource.cash+" dollars";
+                    if(hardware.ram_level>=5){ramlevel.style.color="gold";}
+                    else{ramlevel.style.color="rgb(0,210,0)";}
+                    if(hardware.ssd_level>=5){ssdlevel.style.color="gold";}
+                    else{ssdlevel.style.color="rgb(0,210,0)";}
+                    ramlevel.textContent = "Level: "+((hardware.ram_level >= 5)?hardware.ram_level+"(MAX)":hardware.ram_level);
+                    ssdlevel.textContent = "Level: "+((hardware.ssd_level >= 5)?hardware.ssd_level+"(MAX)":hardware.ssd_level);
+                }catch(error){
+                    window.alert(error);
+                }
+            }
+
+            const ramupgrade = document.getElementById("ramupgrade");
+            const ssdupgrade = document.getElementById("ssdupgrade");
+            function setUpgrade(){
+                ramupgrade.textContent = "Upgrade\n100 dollars";
+                ssdupgrade.textContent = "Upgrade\n100 dollars";
+            }
+            ramupgrade.addEventListener("click",async () =>{
+                try{
+                    await updateRAM();
+                    await setResource();
+                }catch(error){
+                    window.alert(error);
+                }
+            });
+            ssdupgrade.addEventListener("click",async ()=>{
+                try{
+                    await updateSSD();
+                    await setResource();
+                }catch(error){
+                    window.alert(error);
+                }
+            });
+
             if(requireLogin()){
                 identifyUser();
+                setResource();
+                setUpgrade();
             }
         </script>
     </body>
