@@ -17,4 +17,5 @@ public interface UserCharacterMapper {
     int takeOffHarness(@Param("user_id") int user_id,@Param("character_id") int character_id);
     UserCharacter getUserCharacter(@Param("user_id") int user_id,@Param("character_id") int character_id);
     int hasHarnessById(@Param("user_id") int user_id,@Param("harness_id") int harness_id);
+    int chkOwnHarness(@Param("user_id") int user_id,@Param("character_id") int character_id);
 }

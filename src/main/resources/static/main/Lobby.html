@@ -84,10 +84,10 @@
     <script src="../js/auth.js"></script>
     <script src="../js/resource.js"></script>
     <script>
-        // if(requireLogin()){
-        //     identifyUser();
-        //     loadResource();
-        // }
+        if(requireLogin()){
+            identifyUser();
+            loadResource();
+        }
         const navitem_account = document.getElementById("navitem_account");
         const account = document.getElementById("account"); 
         navitem_account.addEventListener('click',e=>{

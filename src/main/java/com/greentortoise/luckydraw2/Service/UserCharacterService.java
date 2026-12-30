@@ -149,4 +149,9 @@ public class UserCharacterService {
         }
         return false;
     }
+
+    @Transactional
+    public void chkOwnHarness(int user_id,int character_id){
+        mapper.chkOwnHarness(user_id, character_id);
+    }
 }

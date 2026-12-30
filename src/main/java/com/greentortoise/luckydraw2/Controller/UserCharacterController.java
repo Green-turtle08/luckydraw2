@@ -72,6 +72,7 @@ public class UserCharacterController {
     @PostMapping ("/gaincharacter")
     public ResultDTO<Object> gainCharacter(@RequestBody UserCharacterDTO usercharacterdata){
         if(service.gainCharacter(getUserId(), getCharacterId(usercharacterdata.charactername()))){
+            service.chkOwnHarness(getUserId(), getCharacterId(usercharacterdata.charactername()));
             return ResultDTO.ok();
         }else{
             return ResultDTO.fail("REPEAT_OPERATION","Try to gain character repeatedly",null);

@@ -36,7 +36,7 @@
             }
             .sidebar{
                 display: flex;
-                width: 25%;
+                width: 15%;
                 flex-shrink: 0;
                 height: 100vh;
                 background-color: rgb(50, 50, 50);
@@ -207,14 +207,14 @@
                     <div id="parameter">Parameter: </div>
                 </div>
                 <div class="navnavitemtitle">TRAIN</div>
-                <div class="navnavitemobject">NULL</div>
+                <div class="navnavitemobject" id="navnavitemobject">NULL</div>
                 <div class="navnavitemitem">
                     <div id="navlevel">Level: </div>
                     <div id="navharness">Harness:</div>
                 </div>
                 <div class="navnavitemitem">
-                    <div class="navnavitembutton">Level up</div>
-                    <div class="navnavitembutton">Equip harness</div>
+                    <div class="navnavitembutton" id="levelup">Level up</div>
+                    <div class="navnavitembutton" id="equipharness">Equip/Unequipp harness</div>
                 </div>
             </div>
         </div>
@@ -250,6 +250,7 @@
     <script>
         if(requireLogin()){
             identifyUser();
+            setResource();
         }
         
         const lobby = document.getElementById("lobby");
@@ -280,7 +281,7 @@
         function subwindow(item,bar){
             window.addEventListener("click",()=>{
                 bar.style.display = "none";
-                sidebar.style.width = "25%";
+                sidebar.style.width = "15%";
                 content.style.color = "rgb(0, 210, 0)";
                 navnavbar.style.width = "100%";
                 navnavitem.style.display = "none";
@@ -314,6 +315,8 @@
         const doubao = document.getElementById("doubao");
         const minimax = document.getElementById("minimax");
         const llama = document.getElementById("llama");
+        let currentcharacter = null;
+        let currentharness = null;
         //display
         const charactername = document.getElementById("charactername");
         const rarity = document.getElementById("rarity");
@@ -361,6 +364,8 @@
                     const character = data.o.character;
                     const harness = data.o.harness;
                     const characterlevel = await getLevel(character.charactername);
+                    currentcharacter = character;
+                    currentharness = harness;
                     charactername.textContent = "Agent version: "+character.charactername;
                     rarity.textContent = "Rarity: "+character.rarity;
                     level.textContent = "Level: "+ ((characterlevel >= 3)?"Lv."+characterlevel+"(MAX)":"Lv."+characterlevel);
@@ -373,11 +378,31 @@
                     skill_exec.textContent = "Skill execution: " + (character.skill_exec || "None");
                     skill_review.textContent = "Skill review: " + (character.skill_review || "None");
                     if(harness && harness.harnessname){
-                        harnessname.textContent = "Harness: "+ harness.harnessname;
+                        harnessname.textContent = "Harness: "+ harness.harnessname+(await equipHarness(character.charactername)?"(Equipped)":"(Unequipped)");
                         harnesseffect.textContent = "Harness effect: "+ harness.harness_skill;
                     }else{
                         harnessname.textContent = "Harness: None";
                         harnesseffect.textContent = "";
+                    }
+                    //train
+                    navnavitemobject.textContent = character.charactername;
+                    navlevel.textContent = "Level: "+ ((characterlevel >= 3)?"Lv."+characterlevel+"(MAX)":"Lv."+characterlevel);
+                    if(harness && harness.harnessname){
+                        navharness.textContent = "Harness: "+ harness.harnessname+(await equipHarness(character.charactername)?"(Equipped)":"(Unequipped)");
+                    }else{
+                        navharness.textContent = "Harness: None";
+                    }
+                    if(characterlevel >= 3){
+                        levelup.textContent = "Max Level";
+                        levelup.style.color = "gold";
+                    }else if(characterlevel === 2){
+                        levelup.textContent = "Level up/50B";
+                        levelup.style.color = "rgb(0,210,0)";
+                    }else if(characterlevel === 1){
+                        levelup.textContent = "Level up/25B";
+                        levelup.style.color = "rgb(0,210,0)";
+                    }else{
+                        window.alert("Level is out of control");
                     }
                 }catch(error){
                     window.alert(error);
@@ -392,12 +417,94 @@
         const navnavitem = document.getElementById("navnavitem");
         train.addEventListener("click",(e)=>{
             e.stopPropagation();
-            sidebar.style.width = (sidebar.style.width === "25%")?"80%":"25%";
+            sidebar.style.width = (sidebar.style.width === "15%")?"80%":"15%";
             content.style.color = (content.style.color === "rgb(0, 210, 0)")?"black":"rgb(0, 210, 0)";
-            navnavbar.style.width = (navnavbar.style.width === "100%")?"31.25%":"100%";
+            navnavbar.style.width = (navnavbar.style.width === "100%")?"18.75%":"100%";
             setTimeout(() => {
                 navnavitem.style.display = (navnavitem.style.display==="none")?"flex":"none";
             }, 300);
+        });
+
+        const username = document.getElementById("username");
+        const parameter = document.getElementById("parameter");
+        const navnavitemobject = document.getElementById("navnavitemobject");
+        const navlevel = document.getElementById("navlevel");
+        const navharness = document.getElementById("navharness");
+        const levelup = document.getElementById("levelup");
+        const equipharness = document.getElementById("equipharness");
+        async function setResource(){
+            try{
+                const resource = await getResource();
+                username.textContent = "Username: "+await getUsername();
+                parameter.textContent = "Parameter: "+ resource.parameter;
+                if(currentcharacter !== null){
+                    const characterlevel = await getLevel(currentcharacter.charactername);
+                    if(characterlevel >= 3){
+                        levelup.textContent = "Max Level";
+                        levelup.style.color = "gold";
+                    }else if(characterlevel === 2){
+                        levelup.textContent = "Level up/50B";
+                        levelup.style.color = "rgb(0,210,0)";
+                    }else if(characterlevel === 1){
+                        levelup.textContent = "Level up/25B";
+                        levelup.style.color = "rgb(0,210,0)";
+                    }else{
+                        window.alert("Level is out of control");
+                    }
+                }
+            }catch(error){
+                window.alert(error);
+            }
+        }
+        levelup.addEventListener("click",async ()=>{
+            try{
+                if(currentcharacter !== null){
+                    const characterlevel = await getLevel(currentcharacter.charactername);
+                    const resource = await getResource();
+                    if(characterlevel >= 3){
+                        window.alert("Character\'s level is max");
+                        return;
+                    }else if(characterlevel === 2){
+                        if(resource.parameter < 50){
+                            throw new Error("No enough parameter");
+                        }
+                        await updateResource(0,0,50);
+                    }else if(characterlevel === 1){
+                        if(resource.parameter < 25){
+                            throw new Error("No enough parameter");
+                        }
+                        await updateResource(0,0,25);
+                    }
+                    await levelUp(currentcharacter.charactername);
+                    level.textContent = "Level: "+ ((characterlevel+1 >= 3)?"Lv."+(characterlevel+1)+"(MAX)":"Lv."+(characterlevel+1));
+                    navlevel.textContent = "Level: "+ ((characterlevel+1 >= 3)?"Lv."+(characterlevel+1)+"(MAX)":"Lv."+(characterlevel+1));
+                    setResource();
+                }
+            }catch(error){
+                window.alert(error);
+            }
+        });
+        equipharness.addEventListener("click",async ()=>{
+            try{
+                if(currentcharacter !== null){
+                    const name = currentcharacter.charactername;
+                    if(await hasHarness(name)){
+                        if(!await equipHarness(name)){
+                            await putOnHarness(name);
+                            navharness.textContent = "Harness: "+ (currentharness.harnessname ? currentharness.harnessname + "(Equipped)":"None");
+                            harnessname.textContent = "Harness: "+ (currentharness.harnessname ? currentharness.harnessname + "(Equipped)":"None");
+                        }else{
+                            await takeOffHarness(name);
+                            navharness.textContent = "Harness: "+ (currentharness.harnessname ? currentharness.harnessname + "(Unequipped)":"None");
+                            harnessname.textContent = "Harness: "+ (currentharness.harnessname ? currentharness.harnessname + "(Unequipped)":"None");
+                        }
+                    }else{
+                        window.alert("You havn't this harness");
+                    }
+                }
+            }catch(error){
+                window.alert(error);
+            }
         });
     </script>
 </html>

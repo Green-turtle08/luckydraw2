@@ -196,6 +196,7 @@
         const drawtenth = document.getElementById("drawtenth");
         const singledraw = document.getElementById("singledraw");
         const multipledraw = document.getElementById("multipledraw");
+        const slots = document.querySelectorAll("#multipledraw .multipledrawcolumn > div");
         drawonce.addEventListener("click",async ()=>{
             try{
                 singledraw.style.display = "flex";
@@ -205,6 +206,8 @@
                     singledraw.textContent = getReward(rewards[0]);
                 }else if(rewards.length === 2){
                     singledraw.textContent = getRewardRepeatedly(rewards);
+                }else{
+                    window.alert("fail to put the reward into draw slot/drawonce");
                 }
                 setResource();
                 setGuarantee();
@@ -216,15 +219,31 @@
             try{
                 multipledraw.style.display = "flex";
                 singledraw.style.display = "none";
+                const rewards = await drawInTenth();
+                for(let i = 0 ; i < rewards.length ; i++){
+                    let reward = rewards[i];
+                    let slot = slots[i]
+                    if(reward && slot){
+                        if(reward.length === 1){
+                            slot.textContent = getReward(reward[0]);
+                        }else if(reward.length === 2){
+                            slot.textContent = getRewardRepeatedly(reward);
+                        }else{
+                            window.alert("fail to put the reward into draw slot/drawtenth");
+                        }
+                    }
+                }
+                setResource();
+                setGuarantee();
             }catch(error){
                 window.alert(error);
             }
         });
 
-        // if(requireLogin()){
-        //     identifyUser();
-        //     setResource();
-        //     setGuarantee();
-        // }
+        if(requireLogin()){
+            identifyUser();
+            setResource();
+            setGuarantee();
+        }
     </script>
 </html>
